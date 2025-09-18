@@ -1,5 +1,5 @@
 const { Observable } = require("rxjs");
-const {map} =require("rxjs/operators");
+const { map,filter } = require("rxjs/operators");
 
 const users = {
   data: [
@@ -15,7 +15,7 @@ const users = {
       status: "active",
       age: 18,
     },
-     {
+    {
       status: "active",
       age: 25,
     },
@@ -33,15 +33,19 @@ const users = {
 const observable = new Observable((subscriber) => {
   subscriber.next(users);
 }).pipe(
-    map((value)=>{
-        console.log("First map: ", value);
-        return value.data
-    }),
-        map((value)=>{
-        console.log("Second map: ", value);
-        return value.data
-    })
-    
+  map((value) => {
+    console.log("First map: ", value);
+    return value.data
+  }),
+  map((value) => {
+    console.log("Second map got the 1 operator: ", value);
+    return value.filter((usr)=> usr.status === "active")
+  }),
+    map((value) => {
+    console.log("Third map got from 2 operator:", value);
+    return value
+  })
+
 )
 
 const observer = {
